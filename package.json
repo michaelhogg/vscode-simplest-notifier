@@ -4,6 +4,7 @@
   "description": "Send notifications to VS Code by simply writing to a JSON file. Perfect for external scripts, CI/CD, and automation.",
   "version": "1.0.0",
   "publisher": "sk-guritech",
+  "icon": "vscode_notifier_icon_128.png",
   "author": {
     "name": "Sakaguchi Ryo",
     "email": "sakaguchi@sk-techfirm.com"

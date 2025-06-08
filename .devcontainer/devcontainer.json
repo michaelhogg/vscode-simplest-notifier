@@ -1,0 +1,30 @@
+{
+  "name": "VS Code Extension Development",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:18",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    "ghcr.io/devcontainers/features/github-cli:1.0.14": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "ms-vscode.extension-test-runner",
+        "GitHub.vscode-pull-request-github",
+        "mhutchie.git-graph",
+        "oderwat.indent-rainbow",
+        "shardulm94.trailing-spaces",
+        "usernamehw.errorlens"
+      ],
+      "settings": {
+        "[typescript]": {
+          "editor.defaultFormatter": "ms-vscode.vscode-typescript-next",
+          "editor.formatOnSave": true
+        },
+        "typescript.preferences.renameShorthandProperties": false,
+        "typescript.suggest.autoImports": true
+      }
+    }
+  },
+  "postCreateCommand": "npm install"
+}

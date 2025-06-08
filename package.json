@@ -1,15 +1,38 @@
 {
-  "name": "vscode-notifier",
-  "displayName": "VS Code Notifier",
-  "description": "Show notifications from external processes",
-  "version": "0.0.1",
-  "publisher": "local",
+  "name": "vscode-simplest-notifier",
+  "displayName": "VS Code Simplest Notifier",
+  "description": "Send notifications to VS Code by simply writing to a JSON file. Perfect for external scripts, CI/CD, and automation.",
+  "version": "1.0.0",
+  "publisher": "sk-guritech",
+  "author": {
+    "name": "Sakaguchi Ryo",
+    "email": "sakaguchi@sk-techfirm.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sk-guritech/vscode-simplest-notifier.git"
+  },
+  "homepage": "https://github.com/sk-guritech/vscode-simplest-notifier#readme",
+  "bugs": {
+    "url": "https://github.com/sk-guritech/vscode-simplest-notifier/issues"
+  },
   "engines": {
     "vscode": "^1.74.0"
   },
   "extensionKind": ["workspace", "ui"],
   "categories": [
     "Other"
+  ],
+  "keywords": [
+    "notification",
+    "external",
+    "ci-cd",
+    "automation",
+    "json",
+    "file-based",
+    "simple",
+    "alerts"
   ],
   "activationEvents": [
     "onStartupFinished"
@@ -39,9 +62,6 @@
     "@types/vscode": "^1.74.0",
     "typescript": "^4.9.4"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "node-notifier": "^10.0.1"
   }

@@ -31,3 +31,15 @@ echo '{"message": "Error occurred", "type": "error"}' > /tmp/vscode-notification
 2. Write messages to `/tmp/vscode-notifications.json`
 3. The extension detects file changes and displays notifications using VS Code's notification API
 4. Notifications appear in VS Code
+
+## License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## Author
+
+**Sakaguchi Ryo**  
+📧 sakaguchi@sk-techfirm.com
+
+- GitHub: [@sk-guritech](https://github.com/sk-guritech)
+- Repository: [vscode-simplest-notifier](https://github.com/sk-guritech/vscode-simplest-notifier)

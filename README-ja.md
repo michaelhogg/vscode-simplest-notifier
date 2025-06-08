@@ -31,3 +31,15 @@ echo '{"message": "Error occurred", "type": "error"}' > /tmp/vscode-notification
 2. `/tmp/vscode-notifications.json` にメッセージを書き込み
 3. 拡張機能がファイル変更を検知してVS Codeの通知APIで表示
 4. VS Codeに通知が表示される
+
+## ライセンス
+
+MIT License - 詳細は [LICENSE](LICENSE) ファイルをご覧ください。
+
+## 作者
+
+**Sakaguchi Ryo**  
+📧 sakaguchi@sk-techfirm.com
+
+- GitHub: [@sk-guritech](https://github.com/sk-guritech)
+- リポジトリ: [vscode-simplest-notifier](https://github.com/sk-guritech/vscode-simplest-notifier)

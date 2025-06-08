@@ -10,7 +10,10 @@
       "Edit(*)",
       "MultiEdit(*)",
       "Write(*)",
-      "Bash(npm run compile:*)"
+      "Bash(npm run compile:*)",
+      "Bash(npx prettier:*)",
+      "Bash(npx vsce:*)",
+      "Bash(code:*)"
     ],
     "deny": []
   }

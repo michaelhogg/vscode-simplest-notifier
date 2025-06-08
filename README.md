@@ -1,50 +1,33 @@
-# VS Code Notifier Extension
+# VS Code Simplest Notifier
 
-VS Code拡張機能とshellスクリプトでシステムからVS Codeに通知を送信できます。
+外部から簡単にVS Codeに通知を送信できる拡張機能です。JSONファイルに書き込むだけで通知が表示されます。
+通知により非アクティブなウィンドウをタスクバーで点滅させることが出来ます。
 
 ## 機能
 
-- Shell scriptからVS Codeにモーダル通知を送信
+- ファイルベースの簡単な通知システム
+- 外部スクリプト、CI/CD、他のアプリケーションから簡単に通知可能
 - 通知タイプ: info, warning, error
-- ファイルベースの通信（/tmp/vscode-notifications.json）
+- 通信ファイル: `/tmp/vscode-notifications.json`
 
 ## 使用方法
 
-### Shell Script
+### 最も簡単な方法
 
 ```bash
-# 基本的な使用方法
-./notify.sh "メッセージ"
+# 基本的な通知
+echo '{"message": "Hello from terminal!", "type": "info"}' > /tmp/vscode-notifications.json
 
-# 通知タイプを指定
-./notify.sh "警告メッセージ" "warning"
-./notify.sh "エラーメッセージ" "error"
-```
+# 警告通知
+echo '{"message": "Warning message", "type": "warning"}' > /tmp/vscode-notifications.json
 
-### インストール
-
-1. VS Codeでこのディレクトリを開く
-2. `npm install`でパッケージをインストール
-3. `npm run compile`でコンパイル
-4. F5キーを押して拡張機能をテスト実行
-
-## ファイル構成
-
-- `src/extension.ts` - 拡張機能のメインコード
-- `notify.sh` - 通知送信用shellスクリプト
-- `package.json` - 拡張機能の設定
-- `out/` - コンパイル済みJavaScript
-
-## 開発
-
-```bash
-npm install
-npm run compile
+# エラー通知
+echo '{"message": "Error occurred", "type": "error"}' > /tmp/vscode-notifications.json
 ```
 
 ## 動作原理
 
 1. 拡張機能が起動時にファイル監視を開始
-2. `notify.sh`が `/tmp/vscode-notifications.json` にメッセージを書き込み
+2. `/tmp/vscode-notifications.json` にメッセージを書き込み
 3. 拡張機能がファイル変更を検知してVS Codeの通知APIで表示
-4. VS Codeにモーダル通知が表示される
+4. VS Codeに通知が表示される

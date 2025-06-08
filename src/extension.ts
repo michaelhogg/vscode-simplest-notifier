@@ -79,19 +79,40 @@ function showNotification(message: string, type: string) {
 
 
 
-function showVSCodeVisualNotification(message: string, title: string, type: string) {
-    console.log('Creating VS Code modal notification...');
+function showVSCodeVisualNotification(message: string, _title: string, type: string) {
+    console.log(`Creating VS Code modal notification with type: "${type}"`);
 
-    // showInformationMessageのみを使用
     const showModalNotification = async () => {
         try {
-            console.log('Showing modal notification...');
+            console.log(`Showing ${type} modal notification...`);
+            console.log(`Type comparison - warning: ${type === 'warning'}, error: ${type === 'error'}`);
 
-            await vscode.window.showInformationMessage(
-                message,
-                { modal: true },
-                '確認'
-            );
+            switch (type) {
+                case 'warning':
+                    console.log('Using showWarningMessage');
+                    await vscode.window.showWarningMessage(
+                        message,
+                        { modal: true },
+                        '確認'
+                    );
+                    break;
+                case 'error':
+                    console.log('Using showErrorMessage');
+                    await vscode.window.showErrorMessage(
+                        message,
+                        { modal: true },
+                        '確認'
+                    );
+                    break;
+                default: // 'info' or other
+                    console.log('Using showInformationMessage (default)');
+                    await vscode.window.showInformationMessage(
+                        message,
+                        { modal: true },
+                        '確認'
+                    );
+                    break;
+            }
 
             console.log('Modal notification closed');
 

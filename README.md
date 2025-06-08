@@ -1,33 +1,33 @@
 # VS Code Simplest Notifier
 
-外部から簡単にVS Codeに通知を送信できる拡張機能です。JSONファイルに書き込むだけで通知が表示されます。
-通知により非アクティブなウィンドウをタスクバーで点滅させることが出来ます。
+A VS Code extension that allows you to easily send notifications from external sources. Simply write to a JSON file and notifications will appear.
+Notifications can also make inactive windows blink in the taskbar.
 
-## 機能
+## Features
 
-- ファイルベースの簡単な通知システム
-- 外部スクリプト、CI/CD、他のアプリケーションから簡単に通知可能
-- 通知タイプ: info, warning, error
-- 通信ファイル: `/tmp/vscode-notifications.json`
+- Simple file-based notification system
+- Easy notifications from external scripts, CI/CD, and other applications
+- Notification types: info, warning, error
+- Communication file: `/tmp/vscode-notifications.json`
 
-## 使用方法
+## Usage
 
-### 最も簡単な方法
+### Simplest Method
 
 ```bash
-# 基本的な通知
+# Basic notification
 echo '{"message": "Hello from terminal!", "type": "info"}' > /tmp/vscode-notifications.json
 
-# 警告通知
+# Warning notification
 echo '{"message": "Warning message", "type": "warning"}' > /tmp/vscode-notifications.json
 
-# エラー通知
+# Error notification
 echo '{"message": "Error occurred", "type": "error"}' > /tmp/vscode-notifications.json
 ```
 
-## 動作原理
+## How It Works
 
-1. 拡張機能が起動時にファイル監視を開始
-2. `/tmp/vscode-notifications.json` にメッセージを書き込み
-3. 拡張機能がファイル変更を検知してVS Codeの通知APIで表示
-4. VS Codeに通知が表示される
+1. The extension starts file monitoring on startup
+2. Write messages to `/tmp/vscode-notifications.json`
+3. The extension detects file changes and displays notifications using VS Code's notification API
+4. Notifications appear in VS Code

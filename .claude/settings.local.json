@@ -5,7 +5,11 @@
       "Bash(git commit:*)",
       "Bash(mv:*)",
       "Bash(echo:*)",
-      "Bash(./test_notify.sh:*)"
+      "Bash(./test_notify.sh:*)",
+      "Bash(git push:*)",
+      "Edit(*)",
+      "MultiEdit(*)",
+      "Write(*)"
     ],
     "deny": []
   }

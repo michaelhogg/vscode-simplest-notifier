@@ -52,7 +52,19 @@ function showNotification(message: string, type: string) {
       vscode.window.showErrorMessage(message, { modal: true }, "OK");
       break;
     default:
-      vscode.window.showInformationMessage(message, { modal: true }, "OK");
+      vscode.window.withProgress(
+        {
+          location:    vscode.ProgressLocation.Notification,
+          title:       message,
+          cancellable: false
+        },
+        async (progress) => {
+          for (let i = 0; i < 50; i++) {
+            await new Promise((resolve) => setTimeout(resolve, 100));
+            progress.report({ increment: 2 });
+          }
+        }
+      );
   }
 }
 
